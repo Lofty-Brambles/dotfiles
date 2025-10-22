@@ -1,0 +1,115 @@
+# Enable persistent REPL history for `node`
+export NODE_REPL_HISTORY=~/.node_history;
+
+# Make Python use UTF-8 encoding for output to stdin, stdout, and stderr
+export PYTHONIOENCODING="UTF-8";
+
+# Make VSCode the default editor
+export EDITOR="code --wait";
+
+# Directories to pass to fzf to skip out on
+export _FZF_SKIPS=".git,node_modules,dist-newstyle"
+
+# Preview file content using bat
+export FZF_CTRL_T_OPTS="
+  --walker-skip ${_FZF_SKIPS}
+  --preview 'bat -n --color=always {}'
+  --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+
+# Set up for fzf + tmux
+export FZF_DEFAULT_OPTS=""
+
+# Set zoxide to print directory before cd-ing into it
+export _ZO_ECHO=1
+
+# EZA config directory for theme
+export EZA_CONFIG_DIR="~/.config/eza"
+
+# Quicker navigation
+alias ..="cd .."
+alias ...="cd ../.."
+
+mc () {
+  mkdir -p "$@"; cd "$@" || exit
+}
+
+# Eza aliases to ls - prettier fle views
+alias l="eza -hl --no-user --group-directories-first --time-style=long-iso"
+alias ll="eza -hla --no-user --group-directories-first --time-style=long-iso"
+alias ltree="eza --group-directories-first --tree"
+
+# Quick $PATH display
+alias path='echo "${PATH//:/$'\n'}" | sort'
+
+# Set custom aliases to certain apps
+alias bat="batcat"
+alias gg="lazygit"
+
+# (helper) Underlying recursive git completions plugger
+_g_complete () {
+  while [[ "$#" != 0 ]]; do
+    local al="$1"; shift
+    __git_complete "$al" "$1"; shift
+  done
+}
+
+# Recursive git cloning
+gcl () {
+	command git clone --recurse-submodules "$@"
+	if [[ -d "$_" ]]; then
+    local link="${_:t}"
+    cd "$_" || cd "${link%.git}" || exit
+  fi
+}
+__git_complete gcl git_clone
+
+# Quick git push when on a specific branch
+gps () {
+	if [[ "$#" != 0 ]] && [[ "$#" != 1 ]]; then
+		git push origin "${*}"
+	else
+    local branch
+		[[ "$#" == 0 ]] && branch=$(git branch --show-current)
+		git push origin "${branch:=$1}"
+	fi
+}
+__git_complete gps git_push
+
+# Quick gitignore generator
+gig () {
+  local base="https://www.toptal.com/developers/gitignore/api"
+  if [[ "$#" != 0 ]]; then
+    curl -sL "$base/list"
+  else
+    local IFS=,
+	  curl -sL "$base/$*" -o "$(pwd -P)/.gitignore"
+  fi
+}
+
+# Shortcut to git itself
+alias g="git"
+__git_complete g __git_main
+
+# Dirty committer commands for quick-shipping
+alias gaa="git add --all"
+alias gc='_lc=$(fc -nl -0); git commit -m "${_lc#*gc }" #'
+alias gt='gaa; _lc=$(fc -nl -0); git commit -m "${_lc#*gt }" #'
+alias gT='gaa; _lc=$(fc -nl -0); git commit -m "${_lc#*gT }"; gps #'
+
+# Handy ol' habits in these branching aliases
+alias gb="git checkout"
+alias gb+="git checkout -b"
+alias gb-="git branch --delete"
+_g_complete gb git_checkout gb+ git_checkout gb- git_branch
+
+# Just some good stuff within git
+alias gl="git log -n 25 --pretty=format:'%C(yellow)%h  %Cblue%ad  %Creset%s%Cgreen  [%cn] %Cred%d' --decorate --date=short --abbrev-commit"
+alias gr+="git remote add origin"
+
+# Some aliases for pnpm for quick work
+alias p="pnpm"
+alias pi="pnpm init"
+alias pa="pnpm add"
+alias pad="pnpm add --save-dev"
+alias prm="pnpm remove"
+alias px="pnpx"

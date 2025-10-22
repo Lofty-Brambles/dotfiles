@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+
+# If not running interactively, don't do anything
+[ -z "$PS1" ] && return
+
+# --- ** Default bash configuration ** ---
+
+HISTCONTROL=ignoreboth
+HISTSIZE=1000
+HISTFILESIZE=2000
+
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+
+for option in histappend checkwinsize cdspell autocd globstar; do
+	shopt -s "$option" 2> /dev/null;
+done;
+
+export LC_ALL="en_IN.UTF-8"
+export LC_CTYPE="en_IN.UTF-8"
+
+# Enable programmable completion features (you don't need to enable
+# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
+# sources /etc/bash.bashrc).
+if ! shopt -oq posix; then
+  if [ -f "/usr/share/bash-completion/bash_completion" ]; then
+    . "/usr/share/bash-completion/bash_completion"
+    . "/usr/share/bash-completion/completions/git"
+  elif [ -f /etc/bash_completion ]; then
+    . "/etc/bash_completion"
+  fi
+fi
+
+# --- ** Load bash details ** ---
+
+export PATH="$HOME/bin:$HOME/.local/bin:$PATH";
+
+for file in ~/.config/bash/.{bash_prompt,bash_controls}; do
+	[ -r "$file" ] && [ -f "$file" ] && . "$file";
+done;
+unset file;
+
+# --- ** Tool specific configuration ** ---
+
+# fallback for alacritty
+export TERM=xterm-256color
+
+# add fzf bin scripts
+if [[ ! "$PATH" == */home/prantik/.fzf/bin* ]]; then
+  PATH="${PATH:+${PATH}:}/home/prantik/.fzf/bin"
+fi
+
+# set up fzf and its git integration
+FZF_ALT_C_COMMAND= eval "$(fzf --bash)"
+. "$HOME/.fzf-git.sh"
+
+# zoxide for inter-directory navigation
+eval "$(zoxide init bash)"
+
+# cargo installation
+. "$HOME/.cargo/env"
+
+# asdf installation
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+
+# pnpm configuration
+export PNPM_HOME="/home/prantik/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac

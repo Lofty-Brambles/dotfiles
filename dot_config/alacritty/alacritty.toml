@@ -1,0 +1,25 @@
+[general]
+live_config_reload = true
+import = [
+  "~/.config/alacritty/carbonfox.toml",
+]
+
+[env]
+TERM = "xterm-256color"
+
+[window]
+padding = { x = 40, y = 40 }
+decorations = "None"
+opacity = 0.80
+startup_mode = "Maximized"
+
+[font]
+normal = { family = "FiraCode", style = "Regular" }
+size = 12.5
+
+# maybe add more colors later and bell
+
+[cursor]
+style = { shape = "Underline" }
+vi_mode_style = { shape = "Beam" }
+
