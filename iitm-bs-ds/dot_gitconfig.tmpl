@@ -2,3 +2,7 @@
 
 	name = {{ .gitWorkName | quote }}
 	email = {{ .gitWorkEmail | quote }}
+
+[core]
+
+	sshCommand = "ssh -i {{ .sshWorkKeyPath }}"

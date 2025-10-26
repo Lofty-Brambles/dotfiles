@@ -1,0 +1,2 @@
+[hooks.apply.pre]
+command="bash dot_config/private_Code/User/executable_dot_sync_extensions.bash"

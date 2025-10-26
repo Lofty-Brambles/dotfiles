@@ -11,6 +11,7 @@
 
 	editor = {{ .gitEditor }}
 	eol = "lf"
+	sshCommand = "ssh -i {{ .sshKeyPath }}"
 
 [includeIf "gitdir:~/{{ .gitWorkDir }}/"]
 
