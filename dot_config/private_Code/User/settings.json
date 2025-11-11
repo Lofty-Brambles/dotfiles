@@ -14,6 +14,7 @@
     "workbench.startupEditor": "none",
     "workbench.activityBar.location": "top",
     "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "editor.tabSize": 2,
     // -=-=-=-=-=- Editor -=-=-=-=-=-
     "workbench.externalBrowser": "firefox",
     "editor.autoIndentOnPaste": true,
@@ -28,6 +29,7 @@
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
     "editor.inertialScroll": true,
+    "editor.mouseWheelScrollSensitivity": 0.35,
     "editor.trimWhitespaceOnDelete": true,
     "editor.find.autoFindInSelection": "multiline",
     "editor.formatOnSave": true,
@@ -53,13 +55,14 @@
     "github.copilot.enable": {
         "*": true,
         "plaintext": false,
-        "markdown": false
+        "markdown": true,
+        "scminput": false
     }, // configure more of this cos pain
     // -=-=-=-=-=- File Nester -=-=-=-=-=-
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.expand": false,
     "explorer.fileNesting.patterns": {
-        "//": "Last update at 22/10/2025, 22:13:14",
+        "//": "Last update at 08/11/2025, 14:12:38",
         ".clang-tidy": ".clang-format, .clangd, compile_commands.json",
         ".env": "*.env, .env.*, .envrc, env.d.ts",
         ".gitignore": ".gitattributes, .gitmodules, .gitmessage, .lfsconfig, .mailmap, .git-blame*",
@@ -155,5 +158,8 @@
         "*.w": "$(capture).*.w, I$(capture).w",
         "*.wat": "$(capture).wasm",
         "*.xaml": "$(capture).xaml.cs"
+    },
+    "files.associations": {
+        "config": "plaintext"
     }
 }

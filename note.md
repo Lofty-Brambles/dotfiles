@@ -98,5 +98,4 @@ REMEMBER, take a backup with timeshift manually
 
 -   customize the theme. Make space between the panel icons,
 -   customize the buttons on windows to be more mac like
--   add vscode settings, extensions, key-binds to chezmoi
--   set up blocker to github copilot chat windows
+-   add vscode extensions to chezmoi
